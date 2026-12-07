@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML-калькулятор</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+<body>
+    <main class="workspace">
+        <header class="page-header">
+            <h1>ML-калькулятор</h1>
+            <p>Расчет Y по значениям X1 и X2.</p>
+        </header>
+        <div class="calculation">
+            <section aria-labelledby="input-title">
+                <h2 id="input-title">Входные данные</h2>
+                <form id="calculation-form" novalidate>
+                    <div class="fields">
+                        <div class="field">
+                            <label for="x1">X1</label>
+                            <input id="x1" name="x1" type="text" inputmode="decimal" placeholder="20" autocomplete="off" spellcheck="false" required aria-describedby="feedback-x1 input-hint">
+                            <p id="feedback-x1" class="field-feedback">Диапазон обучения: 10–30</p>
+                        </div>
+                        <div class="field">
+                            <label for="x2">X2</label>
+                            <input id="x2" name="x2" type="text" inputmode="decimal" placeholder="35" autocomplete="off" spellcheck="false" required aria-describedby="feedback-x2 input-hint">
+                            <p id="feedback-x2" class="field-feedback">Диапазон обучения: 20–50</p>
+                        </div>
+                    </div>
+                    <p id="input-hint" class="format-hint">От −1 000 000 до 1 000 000 включительно. Дробные числа — через точку или запятую.</p>
+                    <div class="form-actions">
+                        <button id="calculate-button" type="submit">Рассчитать</button>
+                        <span class="keyboard-hint">или Enter</span>
+                    </div>
+                    <p id="validation-summary" class="sr-only" role="alert"></p>
+                    <p id="error" class="form-error" role="alert" hidden></p>
+                </form>
+            </section>
+            <section class="result-area" aria-labelledby="result-title">
+                <h2 id="result-title">Результат <span class="result-symbol">Y</span></h2>
+                <div id="result" role="status" aria-live="polite" aria-atomic="true">
+                    <p id="result-value" class="result-value is-empty">—</p>
+                    <p id="result-context" class="result-context">Введите параметры и нажмите «Рассчитать».</p>
+                    <p id="warning" class="result-warning" hidden></p>
+                </div>
+            </section>
+        </div>
+        <section class="history" aria-labelledby="history-title">
+            <div class="section-heading">
+                <h2 id="history-title">История расчетов</h2>
+                <div class="history-actions">
+                    <button id="retry-history" class="text-button" type="button" hidden>Обновить</button>
+                    <button id="clear-history" class="text-button" type="button" aria-label="Очистить всю историю расчетов" disabled>Очистить</button>
+                    <p>Последние 20</p>
+                </div>
+            </div>
+            <p id="history-message" class="history-message" role="status">Загрузка истории…</p>
+            <div class="table-wrapper" id="history-table" tabindex="0" role="region" aria-label="Прокручиваемая история расчетов" hidden>
+                <table>
+                    <caption class="sr-only">Последние 20 успешных расчетов</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" class="id-column">№</th>
+                            <th scope="col">Дата и время</th>
+                            <th scope="col" class="numeric">X1</th>
+                            <th scope="col" class="numeric">X2</th>
+                            <th scope="col" class="numeric">Y</th>
+                            <th scope="col" class="status-column">Диапазон обучения</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
